@@ -46,7 +46,7 @@ dependencies:
   qr_image_generator: ^0.2.8
   pdf: ^3.10.4
   printing: ^5.11.0
-  intl: ^0.18.1
+  intl: ^0.19.0
   flutter_localizations:
       sdk: flutter
   google_fonts: ^6.0.0
@@ -54,7 +54,7 @@ dependencies:
   change_app_package_name: ^1.1.0
   screenshot: ^2.1.0
   open_file: ^3.3.2
-  syncfusion_flutter_pdf: ^23.1.42
+  syncfusion_flutter_pdf: ^24.2.8
   
 dev_dependencies:
   flutter_test:

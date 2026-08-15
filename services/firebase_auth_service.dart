@@ -51,8 +51,7 @@ class FirebaseAuthService {
   Future<String?> signInWithEmailAndPassword(
       String email, String password) async {
     try {
-      final UserCredential userCredential =
-          await _firebaseAuth.signInWithEmailAndPassword(
+      await _firebaseAuth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -77,8 +76,7 @@ class FirebaseAuthService {
   Future<String?> registerWithEmailAndPassword(
       String email, String password) async {
     try {
-      final UserCredential userCredential =
-          await _firebaseAuth.createUserWithEmailAndPassword(
+      await _firebaseAuth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -104,7 +102,7 @@ class FirebaseAuthService {
       String uid = user.uid;
       DocumentSnapshot doc = await _db.collection('users').doc(uid).get();
       Map<String, dynamic>? data = doc.data() as Map<String, dynamic>?;
-      return data?['name'];
+      return data?['name'] ?? '';
     }
     return '';
   }
@@ -113,7 +111,7 @@ class FirebaseAuthService {
     if (uid != null) {
       DocumentSnapshot doc = await _db.collection('users').doc(uid).get();
       Map<String, dynamic>? data = doc.data() as Map<String, dynamic>?;
-      return data?['name'];
+      return data?['name'] ?? '';
     }
     return '';
   }
